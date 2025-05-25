@@ -1,6 +1,7 @@
 using API.Data;
 using API.Entities;
 using API.Middleware;
+using API.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,6 +20,9 @@ builder.Services.AddCors();
 //for Expception Middleware
 builder.Services.AddTransient<ExceptionMiddleware>();
 //builder.Services.AddScoped<IMiddleware>()
+
+//for Stripe Online Payment
+builder.Services.AddScoped<PaymentsService>();
 
 //for Identity
 builder.Services.AddIdentityApiEndpoints<User>(options =>
