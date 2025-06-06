@@ -1,18 +1,20 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
-import HomePage from "../features/home/HomePage";
+import HomePage from "../../features/home/HomePage";
 import App from "../layout/App";
-import Catalog from "../features/catalog/Catalog";
-import ProductDetails from "../features/catalog/ProductDetails";
-import AboutPage from "../features/about/AboutPage";
-import ContactPage from "../features/contact/ContactPage";
+import Catalog from "../../features/catalog/Catalog";
+import ProductDetails from "../../features/catalog/ProductDetails";
+import AboutPage from "../../features/about/AboutPage";
+import ContactPage from "../../features/contact/ContactPage";
 import ServerError from "../errors/ServerError";
 import NotFound from "../errors/NotFound";
-import BasketPage from "../features/basket/BasketPage";
-import CheckoutPage from "../features/checkout/CheckoutPage";
-import LoginForm from "../features/account/LoginForm";
-import RegisterForm from "../features/account/RegisterForm";
+import BasketPage from "../../features/basket/BasketPage";
+import CheckoutPage from "../../features/checkout/CheckoutPage";
+import LoginForm from "../../features/account/LoginForm";
+import RegisterForm from "../../features/account/RegisterForm";
 import RequireAuth from "./RequireAuth";
-import CheckoutSuccess from "../features/checkout/CheckoutSuccess";
+import CheckoutSuccess from "../../features/checkout/CheckoutSuccess";
+import OrdersPage from "../../features/orders/OrdersPage";
+import OrderDetailedPage from "../../features/orders/OrderDetailedPage";
 
 
 export const router = createBrowserRouter([
@@ -22,7 +24,9 @@ export const router = createBrowserRouter([
         children:[
             {element:<RequireAuth/>,children:[
                 {path:'checkout',element:<CheckoutPage/>},
-                {path:'checkout/success',element:<CheckoutSuccess/>}
+                {path:'checkout/success',element:<CheckoutSuccess/>},
+                {path:'orders',element:<OrdersPage/>},
+                {path:'orders/:id',element:<OrderDetailedPage/>},
             ]},
             {path:'',element:<HomePage/>},
             {path:'catalog',element:<Catalog/>},

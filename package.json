@@ -2,6 +2,7 @@
   "dependencies": {
     "@mui/lab": "^7.0.0-beta.12",
     "@mui/styled-engine": "^7.1.0",
+    "date-fns": "^4.1.0",
     "js-cookie": "^3.0.5"
   },
   "devDependencies": {

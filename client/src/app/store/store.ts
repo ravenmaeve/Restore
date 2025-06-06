@@ -1,13 +1,14 @@
 import { configureStore, legacy_createStore } from "@reduxjs/toolkit";
-import counterReducer, { counterSlice } from "../features/contact/counterReducer";
+import counterReducer, { counterSlice } from "../../features/contact/counterReducer";
 import { useDispatch, useSelector } from "react-redux";
-import { catalogApi } from "../features/catalog/catalogApi";
+import { catalogApi } from "../../features/catalog/catalogApi";
 import { uiSlice } from "../layout/uiSlice";
-import { errorApi } from "../features/about/errorApi";
-import { basketApi } from "../features/basket/basketApi";
-import { catalogSlice } from "../features/catalog/catalogSlice";
-import { accountApi } from "../features/account/accountApi";
-import { checkoutApi } from "../features/checkout/checkoutApi";
+import { errorApi } from "../../features/about/errorApi";
+import { basketApi } from "../../features/basket/basketApi";
+import { catalogSlice } from "../../features/catalog/catalogSlice";
+import { accountApi } from "../../features/account/accountApi";
+import { checkoutApi } from "../../features/checkout/checkoutApi";
+import { orderApi } from "../../features/orders/orderApi";
 
 
 export function configureTheStore(){
@@ -21,6 +22,7 @@ export const store = configureStore({
         [basketApi.reducerPath]: basketApi.reducer,
         [accountApi.reducerPath]: accountApi.reducer,
         [checkoutApi.reducerPath]: checkoutApi.reducer,
+        [orderApi.reducerPath]: orderApi.reducer,
         counter: counterSlice.reducer,
         ui: uiSlice.reducer,
         catalog: catalogSlice.reducer
@@ -31,7 +33,8 @@ export const store = configureStore({
             errorApi.middleware,
             basketApi.middleware,
             accountApi.middleware,
-            checkoutApi.middleware
+            checkoutApi.middleware,
+            orderApi.middleware
         )
 });
 

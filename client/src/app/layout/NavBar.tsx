@@ -3,9 +3,9 @@ import { AppBar,  Badge,  Box,  IconButton,  LinearProgress,  List,  ListItem,  
 import { Link, NavLink } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../store/store";
 import { setDarkMode } from "./uiSlice";
-import { useFetchBasketQuery } from "../features/basket/basketApi";
+import { useFetchBasketQuery } from "../../features/basket/basketApi";
 import UserMenu from "./UserMenu";
-import { useUserInfoQuery } from "../features/account/accountApi";
+import { useUserInfoQuery } from "../../features/account/accountApi";
 
 const midLinks = [
   {title:'catalog', path:'/catalog'},

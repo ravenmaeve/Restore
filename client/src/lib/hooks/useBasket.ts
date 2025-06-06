@@ -1,4 +1,4 @@
-import { useClearBasketMutation, useFetchBasketQuery } from "../../app/features/basket/basketApi";
+import { useClearBasketMutation, useFetchBasketQuery } from "../../features/basket/basketApi";
 import { Item } from "../../app/models/basket";
 
 export const useBasket = () => {
