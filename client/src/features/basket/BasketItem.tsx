@@ -2,7 +2,6 @@ import { Box, Grid2, IconButton, Paper, Typography } from "@mui/material"
 import { Item } from "../../app/models/basket"
 import { Add, Close, Remove } from "@mui/icons-material"
 import { useAddBasketItemMutation, useRemoveBasketItemMutation } from "./basketApi"
-import ProductCard from "../catalog/ProductCard"
 import { currencyFormat } from "../../lib/util"
 
 type Props = {

@@ -1,4 +1,4 @@
-import { string } from "zod";
+
 
 export type User = {
     email:string;

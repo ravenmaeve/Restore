@@ -1,28 +1,40 @@
 using API.Data;
 using API.Entities;
 using API.Middleware;
+using API.RequestHelpers;
 using API.Services;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+//for Cloudinary settings
+builder.Services.Configure<CloudinarySettings>(builder.Configuration.GetSection("Cloudinary"));
 
 // Add services to the container.
 builder.Services.AddControllers();
 
 //this is for DbContext
 builder.Services.AddDbContext<StoreContext>(options =>{
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 //fixed CORS issue
 builder.Services.AddCors();
+
+//for automapper
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
 //for Expception Middleware
 builder.Services.AddTransient<ExceptionMiddleware>();
 //builder.Services.AddScoped<IMiddleware>()
 
+
 //for Stripe Online Payment
 builder.Services.AddScoped<PaymentsService>();
+
+//for Cloudinary
+builder.Services.AddScoped<ImageService>();
 
 //for Identity
 builder.Services.AddIdentityApiEndpoints<User>(options =>
@@ -41,6 +53,11 @@ var app = builder.Build();
 
 //for Exception Handling
 app.UseMiddleware<ExceptionMiddleware>();
+
+//for publishing purpose
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 
 // Configure the HTTP request pipeline.
 /**************************************/
@@ -68,6 +85,9 @@ app.MapControllers();
 //for identity
 app.MapGroup("api").MapIdentityApi<User>();// api/login
 
-DbInitializer.InitDb(app);
+//for publishing purpose, fallback page
+app.MapFallbackToController("Index", "Fallback");
+
+await DbInitializer.InitDb(app);
 
 app.Run();

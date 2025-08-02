@@ -26,7 +26,7 @@ const [validationErrors,setValidationErrors] = useState<string []>([])
  }
 
   return (
-    <Container maxwidh='lg'>
+    <Container maxWidth='lg' component='section'>
       <Typography gutterBottom variant="h3">Errors for testing</Typography>
       <ButtonGroup>
 

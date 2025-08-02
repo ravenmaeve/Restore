@@ -15,7 +15,7 @@ export const baseQueryWithErrorHandling = async(args:string|FetchArgs, api:BaseQ
     type ErrorResponse = | string | {title:string} | {errors:string[]}
     //start loading
    api.dispatch(startLoading());
-    await sleep();
+   if(import.meta.env.DEV) await sleep();
    const result = await customBaseQuery(args, api,ExtraOptions); 
     //stop loading
     api.dispatch(stopLoading());

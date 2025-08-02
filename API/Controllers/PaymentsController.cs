@@ -114,10 +114,12 @@ public class PaymentsController(PaymentsService paymentsService, StoreContext co
 
     private Event ConstructStripeEvent(string json)
     {
+        var test = config["StripeSettings:WhSecret"];
+        var signature = Request.Headers["Stripe-Signature"];
         try
         {
             return EventUtility.ConstructEvent(json,
-            Request.Headers["Stripe-Signature"], config["StripeSettings:WhSecret"]);
+            Request.Headers["Stripe-Signature"], config["StripeSettings:WhSecret"],300, throwOnApiVersionMismatch: false);
         }
         catch (Exception ex)
         {

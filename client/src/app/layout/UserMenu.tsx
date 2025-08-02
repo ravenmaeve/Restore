@@ -1,7 +1,7 @@
 import { Button, Divider, ListItemIcon, ListItemText, Menu, MenuItem } from "@mui/material";
 import  { useState } from "react";
 import { User } from "../models/user";
-import { Logout, Person,History } from "@mui/icons-material";
+import { Logout, Person,History, Inventory } from "@mui/icons-material";
 import { useLogoutMutation } from "../../features/account/accountApi";
 import { Link } from "react-router-dom";
 
@@ -50,6 +50,12 @@ export default function UserMenu({user}:Props) {
                 <History/>
             </ListItemIcon>
             <ListItemText>My orders</ListItemText>
+        </MenuItem>
+        <MenuItem  component={Link} to='/inventory'>
+             <ListItemIcon>
+                <Inventory/>
+            </ListItemIcon>
+            <ListItemText>Inventory</ListItemText>
         </MenuItem>
         <Divider/>
         <MenuItem onClick={logout}>
